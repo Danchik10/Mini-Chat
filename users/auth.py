@@ -2,7 +2,7 @@ from config import get_auth_data
 from jose import jwt
 from passlib.context import CryptContext
 from datetime import datetime, timedelta, timezone
-from dao import UserDAO
+from users.dao import UserDAO
 from pydantic import EmailStr
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -21,6 +21,7 @@ def create_access_token(data: dict) -> str:
     expire = datetime.now(timezone.utc) + timedelta(days=30)
     to_encode.update({"exp": expire})
     auth_data = get_auth_data()
+    # кодируем токен по переменным окружения
     encode_jwt = jwt.encode(to_encode, auth_data["secret_key"], algorithm=auth_data['algorithm'])
     return encode_jwt
 

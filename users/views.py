@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, status, Response
-from schemas import UserAuth, UserReg
-from auth import get_password_hash, authenticate_user, create_access_token
-from dao import UserDAO
+from users.schemas import UserAuth, UserReg
+from users.auth import get_password_hash, authenticate_user, create_access_token
+from users.dao import UserDAO
 
 router = APIRouter(prefix='/auth', tags=['Auth'])
 

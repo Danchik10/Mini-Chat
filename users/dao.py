@@ -1,5 +1,5 @@
 from daos.base import BaseDAO
-from models import User
+from users.models import User
 
 class UserDAO(BaseDAO):
     model = User
