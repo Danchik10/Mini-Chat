@@ -2,7 +2,7 @@ from config import get_auth_data
 from jose import jwt
 from passlib.context import CryptContext
 from datetime import datetime, timedelta, timezone
-from users.dao import UserDAO
+from app.users.dao import UserDAO
 from pydantic import EmailStr
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")

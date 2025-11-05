@@ -1,7 +1,8 @@
 import sys
 from os.path import dirname, abspath
 sys.path.insert(0, dirname(dirname(abspath(__file__))))
-
+# sys.path.insert(0, dirname(dirname(abspath(__file__))))
+# sys.path.insert(0, dirname(dirname(abspath(__file__))) + '/app')
 import asyncio
 from logging.config import fileConfig
 
@@ -27,6 +28,8 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 from database import Base
+from app.users.models import User
+from app.chat.models import Message
 
 target_metadata = Base.metadata
 
