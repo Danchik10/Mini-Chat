@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Регистрация</title>
+</head>
+<body>
+<h1>Регистрация</h1>
+<form id="registration-form">
+    <label for="email">Email:</label><br>
+    <input type="text" id="email" name="email"><br>
+    <label for="password">Password:</label><br>
+    <input type="text" id="password" name="password"><br>
+    <label for="password_check">Password Check:</label><br>
+    <input type="text" id="password_check" name="password_check"><br>
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name"><br>
+    <button type="submit" onclick="regFunction(event)">Зарегистрироваться</button> <!-- При нажатии кнопки отправляется post-запрос на сервер через js -->
+</form>
+<p>Уже есть аккаунт?<a href="/pages/login/">Войти</a></p>
+<!-- Подключаем внешний JavaScript-файл -->
+<script src="/static/js/script.js"></script>
+</body>
+</html>
