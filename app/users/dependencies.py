@@ -4,6 +4,7 @@ from config import get_auth_data
 from datetime import datetime, timezone
 from app.users.dao import UserDAO
 from exceptions import NoUserIdException, NoUserException, NoJWTException, TokenNoFoundException, TokenExpiredException
+from typing import Annotated
 
 def get_token(request: Request):
     token = request.cookies.get("user_access_token")
@@ -11,7 +12,7 @@ def get_token(request: Request):
         raise TokenNoFoundException
     return token
 
-async def get_current_user(token: Depends(get_token)):
+async def get_current_user(token: Annotated[str, Depends(get_token)]):
     # декодируем токен по переменным окружения
     try:
         auth_data = get_auth_data()

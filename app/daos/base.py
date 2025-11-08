@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 class BaseDAO:
     model = None
 
+    # создание и добавление в бд
     @classmethod
     async def create_add(cls, **values):
         async with async_session_maker() as session:

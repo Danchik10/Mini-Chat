@@ -14,3 +14,10 @@ class UserAuth(BaseModel):
 
     email: EmailStr = Field(..., description="почта", min_length=7, max_length=100)
     password: str = Field(..., min_length=5, max_length=50, description="Пароль, от 5 до 1000 знаков")
+
+# для аннотации с get_current_user
+class UserData(BaseModel):
+    id: int
+    name: str = Field(..., min_length=3, max_length=50, description="Имя, от 3 до 50 символов")
+    password: str = Field(..., min_length=5, max_length=50, description="Пароль, от 5 до 1000 знаков")
+    email: EmailStr = Field(..., description="почта", min_length=7, max_length=100)

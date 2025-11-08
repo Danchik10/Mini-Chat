@@ -61,9 +61,6 @@ function displayErrors(errorData) {
 
 
 
-
-
-
 async function loginFunction(event) {
     event.preventDefault();  // Предотвращаем стандартное действие формы
 
@@ -93,8 +90,8 @@ async function loginFunction(event) {
         console.log('Успешный ответ:', result);
 
         if (result.token || result.message) {
-            console.log('Редирект на /pages/profile');
-            window.location.href = '/pages/chat'; // Перенаправляем пользователя на страницу логина
+            console.log('Редирект на /chat/');
+            window.location.href = '/chat'; // Перенаправляем пользователя на страницу чата
         } else {
             console.log('Нет token или message в ответе:', result);
             alert('Неизвестная ошибка при входе');
