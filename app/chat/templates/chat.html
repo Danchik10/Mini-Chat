@@ -8,7 +8,7 @@
     <title>Chat</title>
 </head>
 <body>
-<h1>Мини-чат</h1>
+
 <div data-user-id="{{ user_data.id }}">            <!-- id текущего пользователя -->
     Избранное
 </div>
@@ -17,7 +17,24 @@
         <div data-user-id="{{ chat.id }}">{{ chat.name }}</div>   <!-- id и имя этих пользователей -->
     {% endif %}
 {% endfor %}
+<div class="chat-area">
+    <div class="chat-header" id="chatHeader">
+        <span>Мини-чат</span>
+        <button type="submit" onclick="logout()">Выход</button>
+    </div>
+    <div class="messages" id="messages">
+        <div class="welcome-message">Выберите чат для общения</div>
+    </div>
+    <div class="input-area">
+        <input type="text" id="messageInput" placeholder="Введите сообщение..." disabled>
+        <button id="sendButton" disabled>Отправить</button>
+    </div>
+</div>
+<!-- Передаем идентификатор текущего пользователя в JavaScript -->
+<script>
+    const currentUserId = parseInt("{{ user_data.id }}", 10);
+</script>
+<!-- Подключаем внешний JavaScript-файл -->
+<script src="/static/js/chat.js"></script>
 </body>
-
-<!--<script src="/static/js/script.js"></script>-->
 </html>

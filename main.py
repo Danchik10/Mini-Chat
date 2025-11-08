@@ -7,7 +7,7 @@ from exceptions import TokenNoFoundException, TokenExpiredException
 
 from app.users.router import router as auth_router
 from app.chat.router import router as chat_router
-
+from app.chat.websockets import router as websocket_router
 
 app = FastAPI()
 
@@ -19,6 +19,7 @@ app.include_router(message_router)
 
 app.include_router(auth_router)
 app.include_router(chat_router)
+app.include_router(websocket_router)
 
 @app.get("/")
 async def redirect_to_auth():

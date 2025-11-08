@@ -1,8 +1,9 @@
-from fastapi import APIRouter, HTTPException, status, Response
-from app.users.schemas import UserAuth, UserReg
+from fastapi import APIRouter, Response
+from app.users.schemas import UserAuth, UserReg, UserRead
 from app.users.auth import get_password_hash, authenticate_user, create_access_token
 from app.users.dao import UserDAO
 from exceptions import IncorrectEmailOrPasswordException, UserAlreadyExistsException, PasswordMismatchException
+from typing import List
 
 router = APIRouter(prefix='/auth', tags=['Auth'])
 
@@ -30,4 +31,10 @@ async def registration(user_in: UserReg):
 async def logout(response: Response):
     response.delete_cookie(key="user_access_token")
     return {"message": "Вы вышли из системы"}
+
+
+@router.get("/all_users/")
+async def get_all_users() -> List[UserRead]:
+    users = await UserDAO.get_all()
+    return [UserRead.model_validate({"id": user.id, "name": user.name}) for user in users]
 
