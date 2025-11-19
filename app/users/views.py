@@ -37,4 +37,3 @@ async def logout(response: Response):
 async def get_all_users() -> List[UserRead]:
     users = await UserDAO.get_all()
     return [UserRead.model_validate({"id": user.id, "name": user.name}) for user in users]
-

@@ -5,14 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4506cbc6-0184-4850-9ed7-19c85b8635d1" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/app/chat/websockets.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/static/js/chat.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/static/style/chat.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/conftest.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/Mini-Chat.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Mini-Chat.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/chat/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/chat/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/chat/templates/chat.html" beforeDir="false" afterPath="$PROJECT_DIR$/app/chat/templates/chat.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/chat/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/chat/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/users/schemas.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/users/schemas.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/static/js/chat.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/static/js/chat.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/users/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/users/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/users/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/users/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exceptions.py" beforeDir="false" afterPath="$PROJECT_DIR$/exceptions.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,22 +45,154 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python tests.Python tests for test-functions.test_add.executor": "Run",
+    "Python tests.pytest for conftest.test_user_creation.executor": "Run",
+    "Python tests.pytest for test_auth.TestAuthUser.executor": "Run",
+    "Python tests.pytest for test_auth.TestAuthUser.test_get_current_user.executor": "Run",
+    "Python tests.pytest for test_auth.TestAuthUser.test_login.executor": "Run",
+    "Python tests.pytest for test_auth.TestAuthUser.test_registration.executor": "Run",
+    "Python tests.pytest for test_auth.TestCurrentUser.executor": "Run",
+    "Python tests.pytest for test_auth.TestCurrentUser.test_get_current_user.executor": "Run",
+    "Python tests.pytest for test_auth.TestReg.test_login.executor": "Run",
+    "Python tests.pytest for test_auth.TestReg.test_logout.executor": "Run",
+    "Python tests.pytest for test_auth.TestReg.test_registration.executor": "Run",
+    "Python tests.pytest for test_auth.test_login.executor": "Run",
+    "Python tests.pytest for test_auth.test_login_success.executor": "Run",
+    "Python tests.pytest for test_auth.test_registration.executor": "Run",
+    "Python tests.pytest for test_chat.TestChat.executor": "Run",
+    "Python tests.pytest for test_chat.TestChat.test_get_message_history.executor": "Run",
+    "Python tests.pytest for test_chat.TestChat.test_send_message.executor": "Run",
+    "Python tests.pytest for test_chat.test_send_message.executor": "Run",
+    "Python tests.pytest for test_functions.TestApp.executor": "Run",
+    "Python tests.pytest for test_functions.TestApp.test_registration.executor": "Run",
+    "Python tests.pytest for test_functions.test.executor": "Run",
+    "Python tests.pytest for test_functions.test_add.executor": "Run",
+    "Python tests.pytest for test_functions.test_age.executor": "Run",
+    "Python tests.pytest for test_functions.test_class.executor": "Run",
+    "Python tests.pytest for test_functions.test_exc.executor": "Run",
+    "Python tests.pytest for test_functions.test_exc1.executor": "Run",
+    "Python tests.pytest for test_functions.test_float_precision_bug.executor": "Run",
+    "Python tests.pytest for test_functions.test_func.executor": "Run",
+    "Python tests.pytest for test_functions.test_get_user_full_name.executor": "Run",
+    "Python tests.pytest for test_functions.test_negative.executor": "Run",
+    "Python tests.pytest for test_functions.test_one.executor": "Run",
+    "Python tests.pytest for test_functions.test_registration.executor": "Run",
+    "Python tests.pytest for test_functions.test_two.executor": "Run",
+    "Python tests.pytest for test_functions.test_user_has_email.executor": "Run",
+    "Python tests.pytest for test_functions.test_withdraw.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyIntegratedToolsModulesConfigurable"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Mini-Chat" />
       <recent name="C:\Mini-Chat\app\users" />
       <recent name="C:\Mini-Chat\app" />
-      <recent name="C:\Mini-Chat" />
     </key>
+  </component>
+  <component name="RunManager" selected="Python tests.pytest for test_auth.TestAuthUser.test_registration">
+    <configuration name="pytest for test_auth.TestAuthUser.test_registration" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+      <module name="Mini-Chat" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tests" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="_new_keywords" value="&quot;&quot;" />
+      <option name="_new_parameters" value="&quot;&quot;" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;test_auth.TestAuthUser.test_registration&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration name="pytest for test_auth.TestCurrentUser" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+      <module name="Mini-Chat" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tests" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="_new_keywords" value="&quot;&quot;" />
+      <option name="_new_parameters" value="&quot;&quot;" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;test_auth.TestCurrentUser&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration name="pytest for test_auth.TestCurrentUser.test_get_current_user" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+      <module name="Mini-Chat" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tests" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="_new_keywords" value="&quot;&quot;" />
+      <option name="_new_parameters" value="&quot;&quot;" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;test_auth.TestCurrentUser.test_get_current_user&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration name="pytest for test_chat.TestChat.test_get_message_history" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+      <module name="Mini-Chat" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tests" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="_new_keywords" value="&quot;&quot;" />
+      <option name="_new_parameters" value="&quot;&quot;" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;test_chat.TestChat.test_get_message_history&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration name="pytest for test_chat.TestChat.test_send_message" type="tests" factoryName="py.test" temporary="true" nameIsGenerated="true">
+      <module name="Mini-Chat" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tests" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="_new_keywords" value="&quot;&quot;" />
+      <option name="_new_parameters" value="&quot;&quot;" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;test_chat.TestChat.test_send_message&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python tests.pytest for test_auth.TestAuthUser.test_registration" />
+        <item itemvalue="Python tests.pytest for test_auth.TestCurrentUser.test_get_current_user" />
+        <item itemvalue="Python tests.pytest for test_chat.TestChat.test_get_message_history" />
+        <item itemvalue="Python tests.pytest for test_chat.TestChat.test_send_message" />
+        <item itemvalue="Python tests.pytest for test_auth.TestCurrentUser" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>

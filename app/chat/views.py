@@ -28,7 +28,7 @@ async def send_message(message_in: MessageCreate, current_user: Annotated[UserDa
 
 # получение истории общения между пользователями.
 # получение сообщения из бд
-@router.get("/{user_id}/")
+@router.get("/{user_id}/")   # передаём получателя
 async def get_message_history(user_id: int, current_user: Annotated[UserData, Depends(get_current_user)]) -> List[MessageRead]:
     message = await MessagesDao.get_message_between_users(user_id_1=user_id, user_id_2=current_user.id) or []
     return message

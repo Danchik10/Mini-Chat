@@ -6,22 +6,27 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Chat</title>
+    <link rel="stylesheet" type="text/css" href="/static/style/chat.css">
 </head>
 <body>
 
-<div data-user-id="{{ user_data.id }}">            <!-- id текущего пользователя -->
-    Избранное
-</div>
-{% for chat in users_all %}
-    {% if chat.id != user_data.id %}     <!-- если пользователь переписывается не с самим собой, то выводим имя user'а -->
-        <div data-user-id="{{ chat.id }}">{{ chat.name }}</div>   <!-- id и имя этих пользователей -->
-    {% endif %}
-{% endfor %}
-<div class="chat-area">
-    <div class="chat-header" id="chatHeader">
-        <span>Мини-чат</span>
-        <button type="submit" onclick="logout()">Выход</button>
+<div class="chat-container">
+    <div class="user-list" id="userList">
+        <div class="user-item" data-user-id="{{ user_data.id }}">            <!-- id текущего пользователя -->
+            Избранное
+        </div>
+        {% for chat in users_all %}
+            {% if chat.id != user_data.id %}     <!-- если пользователь переписывается не с самим собой, то выводим имя user'а -->
+            <div class="user-item" data-user-id="{{ chat.id }}">{{ chat.name }}</div>   <!-- id и имя этих пользователей -->
+            {% endif %}
+        {% endfor %}
     </div>
+
+    <div class="chat-area">
+        <div class="chat-header" id="chatHeader">
+            <span>Мини-чат</span>
+            <button class="logout-button" onclick="logout()">Выход</button>
+        </div>
     <div class="messages" id="messages">
         <div class="welcome-message">Выберите чат для общения</div>
     </div>
@@ -29,6 +34,7 @@
         <input type="text" id="messageInput" placeholder="Введите сообщение..." disabled>
         <button id="sendButton" disabled>Отправить</button>
     </div>
+</div>
 </div>
 <!-- Передаем идентификатор текущего пользователя в JavaScript -->
 <script>
