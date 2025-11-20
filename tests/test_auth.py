@@ -1,11 +1,12 @@
-from tests.conftest import FakeResponse
-from datetime import datetime, timezone, timedelta
 import pytest
+from tests.conftest import FakeResponse, test_client, test_user_log_data, test_user_reg_data1, test_async_session_maker
+from sqlalchemy import select
+from datetime import datetime, timezone, timedelta
 from unittest.mock import patch, MagicMock
-from tests.conftest import test_user_data
 from app.users.views import registration, login, logout
 from app.users.schemas import UserReg, UserAuth, UserData
 from app.users.dependencies import get_current_user
+from app.users.models import User
 from exceptions import (UserAlreadyExistsException, PasswordMismatchException, IncorrectEmailOrPasswordException, NoJWTException,
                         TokenExpiredException, NoUserIdException)
 
@@ -82,7 +83,8 @@ test_log_cases = [
     ),
 ]
 
-class TestAuthUser:
+# модульные тесты(unittests)
+class TestUnitAuthUser:
     @pytest.mark.asyncio
     @pytest.mark.parametrize("user_data, user_auth, expected_result, should_raise", test_reg_cases)
     @patch("app.users.views.authenticate_user") # заменяем реальный API-запрос на мок
@@ -162,7 +164,7 @@ test_current_user_case = [
     )
 ]
 
-class TestCurrentUser:
+class TestUnitCurrentUser:
     @pytest.mark.asyncio
     @pytest.mark.xfail(reason="Неверная проверка для исключений")
     @pytest.mark.parametrize("auth_data, token, expiration, should_raise", test_current_user_case)
@@ -189,3 +191,46 @@ class TestCurrentUser:
                 current_user = await get_current_user(get_user_token_mock.return_value)
                 assert current_user == get_user_id_mock.return_value
 
+# интеграционные
+class TestIntegrAuth:
+    # регистрация + добавление в бд созданного пользователя
+    @pytest.mark.asyncio
+    async def test_reg(self, test_client, test_user_reg_data1):
+        response1 = await test_client.post("/auth/registration/", json=test_user_reg_data1)
+
+        assert response1.status_code == 200
+        assert response1.json() == {"message": "Вы успешно зарегистрированы!"}
+        # проверка создания записи в бд
+        async with test_async_session_maker() as session:
+            query = select(User).filter_by(email="dany@gmail.com")
+            res = await session.execute(query)
+            user = res.scalar_one_or_none()
+            assert user.hashed_password is not None
+            assert user.name == 'Dany'
+
+        # попытка зарегать существующего пользователя
+        response2 = await test_client.post("/auth/registration/", json=test_user_reg_data1)
+        assert response2.status_code == 409
+        assert 'detail' in response2.json()
+
+    @pytest.mark.asyncio
+    async def test_reg_password_mismatch(self, test_client):
+        user_pass_mismatch_data = {"email": "nurlana@gmail.com", "password": "nurlana0304", "password_check": "soijdnnd", "name": "Nurlana"}
+        response = await test_client.post("/auth/registration/", json=user_pass_mismatch_data)
+        assert response.status_code == 409
+        assert 'detail' in response.json()
+
+class TestIntegrFullAuth:
+    @pytest.mark.asyncio
+    async def test_registration_and_login(self, test_client, test_user_reg_data1, test_user_log_data):
+        # регистрация
+        response1 = await test_client.post("/auth/registration/", json=test_user_reg_data1)
+        assert response1.status_code == 200
+        assert response1.json() == {"message": "Вы успешно зарегистрированы!"}
+        # аутентификация
+        response2 = await test_client.post("/auth/login/", json=test_user_log_data)
+        assert response2.status_code == 200
+        assert 'token' in response2.json()
+        assert 'token' is not None
+        # куки
+        assert "user_access_token" in response2.cookies
